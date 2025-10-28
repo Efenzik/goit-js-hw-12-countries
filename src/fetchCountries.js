@@ -3,7 +3,7 @@ export default function fetchCountries(name) {
 
   return fetch(url).then((response) => {
     if (!response.ok) {
-      throw new Error("Ошибка запроса");
+      throw new Error();
     }
     return response.json();
   });

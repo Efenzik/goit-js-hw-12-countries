@@ -20,7 +20,7 @@ function onSearch(e) {
   fetchCountries(searchQuery)
     .then((countries) => {
       if (countries.length > 10) {
-        alert({ text: "Слишком много совпадений, уточни запрос!" });
+        alert({ text: "MANY COUNTRIES, MORE LETTERS!!!😡" });
         container.innerHTML = "";
         return;
       }
@@ -35,7 +35,7 @@ function onSearch(e) {
       }
     })
     .catch(() => {
-      alert({ text: "Страна не найдена" });
+      alert({ text: "SEARCH ERROR!!!😡" });
       container.innerHTML = "";
     });
 }
@@ -48,9 +48,9 @@ function renderCountryList(countries) {
 function renderCountryInfo(country) {
   container.innerHTML = `
     <h2>${country.name}</h2>
-    <p><b>Столица:</b> ${country.capital}</p>
-    <p><b>Население:</b> ${country.population}</p>
-    <p><b>Языки:</b> ${country.languages.map((l) => l.name).join(", ")}</p>
-    <img src="${country.flag}" alt="Flag of ${country.name}" width="200"/>
+    <p><b>capital:</b> ${country.capital}</p>
+    <p><b>population:</b> ${country.population}</p>
+    <p><b>languages:</b> ${country.languages.map((l) => l.name).join(", ")}</p>
+    <img src="${country.flag}" alt="${country.name}" width="300"/>
   `;
 }
