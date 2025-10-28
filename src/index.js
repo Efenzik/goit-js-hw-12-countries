@@ -4,53 +4,55 @@ import { alert } from "@pnotify/core";
 import "@pnotify/core/dist/PNotify.css";
 import "@pnotify/core/dist/BrightTheme.css";
 
-const input = document.querySelector("#search-box");
-const container = document.querySelector("#country-container");
+const searchInput = document.querySelector("#search-box");
+const resultsContainer = document.querySelector("#country-container");
 
-input.addEventListener("input", debounce(onSearch, 500));
+searchInput.addEventListener("input", debounce(handleSearch, 500));
 
-function onSearch(e) {
-  const searchQuery = e.target.value.trim();
+function handleSearch(event) {
+  const query = event.target.value.trim();
 
-  if (!searchQuery) {
-    container.innerHTML = "";
+  if (!query) {
+    resultsContainer.innerHTML = "";
     return;
   }
 
-  fetchCountries(searchQuery)
-    .then((countries) => {
-      if (countries.length > 10) {
+  fetchCountries(query)
+    .then((countryList) => {
+      if (countryList.length > 10) {
         alert({ text: "MANY COUNTRIES, MORE LETTERS!!!😡" });
-        container.innerHTML = "";
+        resultsContainer.innerHTML = "";
         return;
       }
 
-      if (countries.length >= 2 && countries.length <= 10) {
-        renderCountryList(countries);
+      if (countryList.length >= 2 && countryList.length <= 10) {
+        showCountryList(countryList);
         return;
       }
 
-      if (countries.length === 1) {
-        renderCountryInfo(countries[0]);
+      if (countryList.length === 1) {
+        showCountryInfo(countryList[0]);
       }
     })
     .catch(() => {
       alert({ text: "SEARCH ERROR!!!😡" });
-      container.innerHTML = "";
+      resultsContainer.innerHTML = "";
     });
 }
 
-function renderCountryList(countries) {
-  const markup = countries.map((c) => `<p>${c.name}</p>`).join("");
-  container.innerHTML = markup;
+function showCountryList(list) {
+  const markup = list.map((country) => `<p>${country.name}</p>`).join("");
+  resultsContainer.innerHTML = markup;
 }
 
-function renderCountryInfo(country) {
-  container.innerHTML = `
-    <h2>${country.name}</h2>
-    <p><b>capital:</b> ${country.capital}</p>
-    <p><b>population:</b> ${country.population}</p>
-    <p><b>languages:</b> ${country.languages.map((l) => l.name).join(", ")}</p>
-    <img src="${country.flag}" alt="${country.name}" width="300"/>
+function showCountryInfo(countryData) {
+  resultsContainer.innerHTML = `
+    <h2>${countryData.name}</h2>
+    <p><b>capital:</b> ${countryData.capital}</p>
+    <p><b>population:</b> ${countryData.population}</p>
+    <p><b>languages:</b> ${countryData.languages
+      .map((lang) => lang.name)
+      .join(", ")}</p>
+    <img src="${countryData.flag}" alt="${countryData.name}" width="300"/>
   `;
 }
