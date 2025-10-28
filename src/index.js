@@ -10,7 +10,7 @@ const resultsContainer = document.querySelector("#country-container");
 searchInput.addEventListener("input", debounce(handleSearch, 500));
 
 function handleSearch(event) {
-  const query = event.target.value.trim();
+  const query = event.target.value;
 
   if (!query) {
     resultsContainer.innerHTML = "";
