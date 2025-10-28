@@ -1,0 +1,24 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 40px;
+  background-color: #f9fafb;
+  color: #333;
+}
+
+#search-box {
+  width: 300px;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+}
+
+#country-container {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+img {
+  border-radius: 8px;
+  margin-top: 10px;
+}

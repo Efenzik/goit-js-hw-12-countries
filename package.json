@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "lodash.debounce": "^4.0.8",
+    "parcel": "^2.16.0",
+    "pnotify": "^5.2.0"
+  },
+  "name": "goit-js-hw-12-countries",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "parcel src/index.html"
+  },
+  "author": "Efenzik <artemcherkashin123@gmail.com>",
+  "license": "ISC",
+  "description": ""
+}

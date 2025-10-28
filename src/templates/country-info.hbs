@@ -1,0 +1,8 @@
+<div class="country-info">
+  <img src="{{flags.svg}}" alt="{{name.official}}" width="100" />
+  <h2>{{name.official}}</h2>
+  <p><b>Capital:</b> {{capital}}</p>
+  <p><b>Population:</b> {{population}}</p>
+  <p><b>Languages:</b>
+    {{#each languages}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+</div>
