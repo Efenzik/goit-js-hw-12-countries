@@ -8,7 +8,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "start": "parcel src/index.html"
+    "start": "parcel src/index.html",
+    "build": "parcel build src/index.html --dist-dir docs --public-url ./"
   },
   "author": "Efenzik <artemcherkashin123@gmail.com>",
   "license": "ISC",
